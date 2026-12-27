@@ -66,7 +66,7 @@
   --shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
 }
 
-/* Base y reset accesible */
+/* Reset y base accesible */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -138,7 +138,7 @@ header {
 }
 
 h1#hora {
-  font-size: clamp(2.4rem, 5.2vw, 3.6rem);
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -158,7 +158,7 @@ h1#hora {
   gap: 10px;
 }
 
-/* Panel superior principal: 3 tarjetas más consultadas */
+/* Panel superior principal: Clima, Dólar y Emergencias */
 #panel-principal {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
@@ -278,7 +278,8 @@ h1#hora {
   margin-top: 2px;
 }
 
-/* Barra compacta secundaria: Google, Gmail, Outlook y Próximo feriado */
+/* Barra superior de utilidades: alineación cómoda incluso con letra al 136% */
+#panel,
 .barra-utilidades {
   display: flex;
   flex-wrap: wrap;
@@ -287,7 +288,7 @@ h1#hora {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 12px 16px;
+  padding: 14px 16px;
   margin-bottom: 24px;
   box-shadow: var(--shadow);
 }
@@ -296,12 +297,13 @@ h1#hora {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  flex: 1 1 260px;
+  gap: 10px;
+  flex: 1 1 280px;
+  min-width: 0;
 }
 
 #gq {
-  flex: 1 1 180px;
+  flex: 1 1 190px;
   min-width: 0;
   min-height: 48px;
   padding: 10px 14px;
@@ -318,7 +320,8 @@ h1#hora {
 .chip-enlace {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
   text-decoration: none;
   color: var(--ink);
   background: var(--bg);
@@ -328,6 +331,7 @@ h1#hora {
   min-height: 48px;
   font-weight: 700;
   font-size: 0.975rem;
+  white-space: nowrap;
 }
 
 .chip-enlace:hover {
@@ -338,13 +342,20 @@ h1#hora {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  text-decoration: none;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 12px;
-  padding: 9px 13px;
+  padding: 10px 14px;
+  min-height: 48px;
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--ink);
+  white-space: nowrap;
+}
+
+.feriado-pill:hover {
+  border-color: var(--accent);
 }
 
 /* Buscador único de sitios y filtros por categoría */
@@ -634,8 +645,17 @@ footer {
   .controles-header button {
     flex: 1 1 140px;
   }
+  .google-rapido {
+    flex: 1 1 100%;
+  }
+  #gq {
+    flex: 1 1 100%;
+  }
+  .chip-enlace,
   .feriado-pill {
-    width: 100%;
+    flex: 1 1 auto;
+    max-width: 100%;
+    white-space: normal;
   }
 }
 
@@ -702,9 +722,9 @@ footer {
   </section>
 
   <!-- Barra compacta: Google, Gmail, Outlook y Próximo feriado -->
-  <section class="barra-utilidades" aria-label="Búsqueda en Google, correo y próximo feriado">
+  <section id="panel" class="barra-utilidades" aria-label="Búsqueda en Google, correo y próximo feriado">
     <div class="google-rapido">
-      <input id="gq" type="search" placeholder="Buscar en Google…" aria-label="Escribir búsqueda para Google" autocomplete="off">
+      <input id="gq" type="search" placeholder="Buscar en Google..." aria-label="Escribir búsqueda para Google" autocomplete="off">
       <a id="gir" class="chip-enlace" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">🔎 Google ↗</a>
     </div>
     <a class="chip-enlace" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">✉️ Gmail ↗</a>
@@ -1141,11 +1161,11 @@ $("importar").addEventListener("click", () => {
   }
 });
 
-// Tamaño de letra cíclico: Normal / Grande / Muy grande
+// Tamaño de letra cíclico: 100% / 118% / 136%
 const NIVELES_LETRA = [
   { pct: "100%", texto: "Letra: Normal" },
-  { pct: "115%", texto: "Letra: Grande" },
-  { pct: "130%", texto: "Letra: Muy grande" }
+  { pct: "118%", texto: "Letra: Grande" },
+  { pct: "136%", texto: "Letra: Muy grande" }
 ];
 let indiceLetra = Number(leerStorage("mis_accesos_letra") ?? leerStorage("tam") ?? 0);
 if (!Number.isInteger(indiceLetra) || indiceLetra < 0 || indiceLetra >= NIVELES_LETRA.length) {
