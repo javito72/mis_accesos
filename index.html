@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis accesos</title>
+<meta name="claude:search" content="Página de inicio con accesos directos a noticias, radio, TV, clima, mapas, cotizaciones e inmuebles de Argentina. Tiene buscador, favoritos, filtros por categoría, reloj y modo claro u oscuro, con diseño inspirado en las líneas del subte porteño.">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f5f7f8;--card:#fff;--ink:#17202a;--soft:#5d6975;--line:#dde3e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12181f;--card:#1a222b;--ink:#e9eef3;--soft:#98a6b4;--line:#2b3641}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12181f;--card:#1a222b;--ink:#e9eef3;--soft:#98a6b4;--line:#2b3641}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.4 Overpass,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-weight:300;font-size:clamp(3.2rem,11vw,6rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#fecha{color:var(--soft);margin-top:4px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+:focus-visible{outline:2px solid #0a8fd0;outline-offset:2px}
+input{width:100%;margin:26px 0 12px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{columns:3 290px;column-gap:28px}
+section{break-inside:avoid;margin-bottom:32px}
+h2{font-size:1.15rem;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+h2 b{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.95rem}
+ul{list-style:none}
+li{display:flex;align-items:center;position:relative}
+li::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:4px;background:var(--c)}
+li:last-child::before{bottom:50%}
+a{flex:1;min-width:0;display:flex;align-items:center;gap:18px;padding:9px 6px 9px 7px;color:inherit;text-decoration:none;border-radius:8px}
+a i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--c);position:relative}
+a:hover{background:var(--card)}
+a:hover i{background:var(--c)}
+small{display:block;color:var(--soft);font-size:.82rem}
+.star{background:none;border:0;padding:6px 10px;font-size:1.2rem;color:var(--soft)}
+.star[aria-pressed="true"]{color:#e5a100}
+#vacio{color:var(--soft)}
+#panel .par{display:grid;grid-template-rows:1fr 1fr;gap:14px;padding:0;background:none;border:0}
+#panel .par a{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;padding:20px 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:600}
+#panel .par a:hover{border-color:var(--soft)}
+.tel{display:flex;flex-wrap:wrap;gap:8px}
+#panel .tel a{display:flex;flex:1 0 5.5rem;flex-direction:column;align-items:center;gap:0;padding:8px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+#panel .tel strong{font-size:1.5rem;font-weight:800;color:#d9362f}
+.tel span{font-size:.8rem}
+h1,h2,h3,a,p,td{overflow-wrap:anywhere}
+header{flex-wrap:wrap}
+.par b{font-size:2.2rem;line-height:1}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details input,textarea{box-sizing:border-box;width:100%;margin:10px 0 0;padding:12px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px}
+details button{margin-top:10px}
+#panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+#panel div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#panel h3{font-size:1rem;margin-bottom:6px}
+#panel strong{font-size:2.4rem;font-weight:300}
+#panel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#panel td,#panel th{padding:3px 0;text-align:right}
+#panel td:first-child,#panel th:first-child{text-align:left}
+#panel th{color:var(--soft);font-weight:400}
+#panel a{display:inline;flex:none;padding:0;text-decoration:underline}
+input,button,a{min-height:40px}
+#tema{white-space:nowrap}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="theme-color" content="#12181f">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1 id="hora">--:--</h1><p id="fecha"></p></div>
+  <div style="display:flex;gap:8px"><button id="letra" aria-label="Cambiar tamaño de letra">A+</button><button id="tema"></button></div>
+</header>
+<div id="panel">
+  <div><h3>Clima en Buenos Aires</h3><section id="clima" style="margin:0">Cargando…</section></div>
+  <div><h3>Dólar (pesos)</h3><section id="dolar" style="margin:0">Cargando…</section></div>
+  <div><h3>Emergencias</h3><p class="tel"><a href="tel:911"><strong>911</strong><span>Emergencias</span></a><a href="tel:107"><strong>107</strong><span>SAME</span></a><a href="tel:100"><strong>100</strong><span>Bomberos</span></a><a href="tel:103"><strong>103</strong><span>Defensa Civil</span></a><a href="tel:147"><strong>147</strong><span>Ciudad</span></a></p><p style="margin-top:10px"><a href="https://www.google.com/search?q=farmacias+de+turno+CABA+hoy" target="_blank" rel="noopener noreferrer">Farmacias de turno</a></p></div>
+  <div><h3>Próximo feriado</h3><section id="feriado" style="margin:0">Cargando…</section></div>
+  <div><h3>Google</h3><input id="gq" type="search" placeholder="Buscar en Google" aria-label="Buscar en Google" style="margin:4px 0 10px;background:var(--bg)"><p><a id="gir" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Abrir Google</a></p></div>
+  <div class="par"><a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer"><b style="color:#d9362f">✉</b>Gmail</a><a href="https://outlook.live.com/mail/" target="_blank" rel="noopener noreferrer"><b style="color:#0a8fd0">✉</b>Outlook</a></div>
+</div>
+<input id="q" type="search" placeholder="Buscar un sitio" aria-label="Buscar un sitio">
+<nav id="filtros"></nav>
+<main id="lista"></main>
+<p id="vacio" hidden>Ningún sitio coincide. Probá con otra palabra o elegí “Todo”.</p>
+<details><summary>Agregar un sitio</summary>
+  <input id="an" placeholder="Nombre" aria-label="Nombre del sitio"><input id="au" placeholder="Dirección (ej.: ejemplo.com.ar)" aria-label="Dirección del sitio">
+  <button id="agregar">Agregar sitio</button></details>
+<details><summary>Pasar mis datos a otro dispositivo</summary>
+  <p><small>Copiá el texto en un dispositivo, pegalo en el otro y tocá “Importar”. Incluye favoritos y sitios agregados.</small></p>
+  <textarea id="datos" rows="4" aria-label="Copia de seguridad"></textarea>
+  <button id="exportar">Copiar mis datos</button> <button id="importar">Importar</button></details>
+<p id="aviso" role="status"></p>
+</div>
+<script>
+const CATS=[
+["A","Noticias, radio y TV","#0095c8",`News.net.ar|news.net.ar/|Portal de noticias
+Lo Tiene Todo|lotienetodo.com.ar/|Portal de accesos
+Clarín|www.clarin.com/|Diario
+TN|tn.com.ar/|Todo Noticias
+La Nación|www.lanacion.com.ar/|Diario
+Infobae|www.infobae.com/|Diario digital
+Radio Garden|radio.garden/|Radios del mundo en el mapa
+Famelack|famelack.com/|Ex TV Garden: TV y radios del mundo
+Radio Mitre|radiomitre.cienradios.com/player/mitre_am790/|AM 790 en vivo
+979 Now|979now.com/|Radio en vivo
+Radios Argentinas|onlineradiobox.com/ar/|Online Radio Box
+Flightradar24|www.flightradar24.com/|Vuelos en tiempo real`],
+["B","Clima, mapas y servicios","#d9362f",`Cortes de luz ENRE|www.enre.gov.ar/mapacortes/index.html|Edesur y Edenor
+SMN|www.smn.gob.ar/|Pronóstico y alertas
+Rain Alarm|www.rain-alarm.com/|Aviso de lluvia
+Windy|www.windy.com/|Viento y radar
+Google Maps|www.google.com/maps|Mapas y recorridos
+Estado del Subte|emova.com.ar/|Emova
+Mapa de Buenos Aires|mapa.buenosaires.gob.ar/|Mapa interactivo`],
+["C","Economía y cotizaciones","#0a5fb4",`Dólar Hoy|dolarhoy.com/|Cotizaciones
+InfoDolar|www.infodolar.com/|Cotizaciones`],
+["D","Inmuebles","#00855a",`Zonaprop|www.zonaprop.com.ar/|Avisos
+Argenprop|www.argenprop.com/|Avisos
+Cabaprop|cabaprop.com.ar/|Avisos en CABA
+Mercado Libre Inmuebles|inmuebles.mercadolibre.com.ar/|Avisos
+Properati|www.properati.com.ar/|Avisos
+Re/Max Argentina|www.remax.com.ar/|Inmobiliaria`],
+["E","Compras y electrodomésticos","#7b3fa0",`ComparaYa|comparaya.net/|Comparador de precios
+Mercado Libre|www.mercadolibre.com.ar/|Marketplace
+Frávega|www.fravega.com/|Electrodomésticos
+Rodó|www.rodo.com.ar/|Electrodomésticos`],
+["H","Trámites","#a87f00",`TAD CABA|buenosaires.gob.ar/innovacionytransformaciondigital/tramites-distancia-tad|Trámites a distancia
+AGIP|www.agip.gob.ar/|ABL y patentes
+ARCA|www.arca.gob.ar/|Ex AFIP
+Mi Argentina|www.argentina.gob.ar/miargentina|Documentos y turnos`]];
+const $=id=>document.getElementById(id);
+const leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const guardar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const sitios=CATS.flatMap(([l,cat,c,txt])=>txt.split("\n").map(x=>{const[n,u,d]=x.split("|");return{n,u:"https://"+u,d,l,cat,c}}));
+let propios=[];try{propios=JSON.parse(leer("propios"))||[]}catch(e){}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const web=u=>{try{const x=new URL(/^https?:\/\//i.test(u)?u:"https://"+u);return x.hostname.includes(".")?x.href:null}catch(e){return null}};
+const MIOS="Mis sitios";
+function sumarPropios(){
+  for(let i=sitios.length-1;i>=0;i--)if(sitios[i].cat===MIOS)sitios.splice(i,1);
+  propios.forEach(p=>sitios.push({n:esc(p.n),u:esc(p.u),d:esc(new URL(p.u).hostname),l:"M",cat:MIOS,c:"#c2557a",mio:true}));
+}
+sumarPropios();
+let favs=[];try{favs=JSON.parse(leer("favs"))||[]}catch(e){}
+let filtro="Todo";
+
+function fila(s){
+  const f=favs.includes(s.u);
+  return `<li style="--c:${s.c}"><a href="${s.u}" target="_blank" rel="noopener noreferrer"><i></i><span>${s.n}<small>${s.d}</small></span></a><button class="star" data-u="${s.u}" aria-pressed="${f}" aria-label="Favorito: ${s.n}">${f?"★":"☆"}</button>${s.mio?`<button class="star" data-del="${s.u}" aria-label="Quitar ${s.n}">✕</button>`:""}</li>`;
+}
+function bloque(letra,titulo,color,items){
+  return items.length?`<section style="--c:${color}"><h2><b>${letra}</b>${titulo}</h2><ul>${items.map(fila).join("")}</ul></section>`:"";
+}
+function pintar(){
+  const q=norm($("q").value.trim());
+  const ver=sitios.filter(s=>norm(s.n+" "+s.d+" "+s.cat).includes(q)&&(filtro==="Todo"||filtro===s.cat||(filtro==="Favoritos"&&favs.includes(s.u))));
+  let html="";
+  if(filtro==="Todo"&&!q) html=bloque("★","Favoritos","#c98d00",sitios.filter(s=>favs.includes(s.u)).map(s=>({...s,c:"#c98d00"})));
+  html+=CATS.map(([l,cat,c])=>bloque(l,cat,c,ver.filter(s=>s.cat===cat))).join("");
+  html+=bloque("M",MIOS,"#c2557a",ver.filter(s=>s.cat===MIOS));
+  $("lista").innerHTML=html;
+  $("vacio").hidden=ver.length>0;
+  $("vacio").textContent=filtro==="Favoritos"&&!favs.length?"Todavía no tenés favoritos. Tocá la estrella de un sitio para sumarlo.":"Ningún sitio coincide. Probá con otra palabra o elegí “Todo”.";
+  $("filtros").innerHTML=["Todo","Favoritos",...CATS.map(c=>c[1]),...(propios.length?[MIOS]:[])].map(n=>`<button aria-pressed="${n===filtro}">${n}</button>`).join("");
+}
+$("filtros").onclick=e=>{const b=e.target.closest("button");if(b){filtro=b.textContent;pintar()}};
+$("lista").onclick=e=>{const b=e.target.closest(".star");if(!b)return;
+  const del=b.dataset.del;
+  if(del!==undefined){propios=propios.filter(p=>esc(p.u)!==esc(del));favs=favs.filter(x=>x!==del);guardar("propios",JSON.stringify(propios));guardar("favs",JSON.stringify(favs));if(!propios.length&&filtro===MIOS)filtro="Todo";sumarPropios();pintar();return}
+  const u=b.dataset.u;favs=favs.includes(u)?favs.filter(x=>x!==u):[...favs,u];guardar("favs",JSON.stringify(favs));pintar()};
+$("q").oninput=pintar;
+$("q").onkeydown=e=>{
+  if(e.key==="Enter"){const a=document.querySelector("#lista a");if(a&&$("q").value.trim())a.click()}
+  if(e.key==="Escape"){$("q").value="";pintar()}
+};
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus()}});
+
+const raiz=document.documentElement;
+const oscuro=()=>raiz.dataset.theme?raiz.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const rotulo=()=>$("tema").textContent=oscuro()?"☀ Claro":"☾ Oscuro";
+if(leer("tema"))raiz.dataset.theme=leer("tema");
+$("tema").onclick=()=>{raiz.dataset.theme=oscuro()?"light":"dark";guardar("tema",raiz.dataset.theme);rotulo()};
+
+function reloj(){
+  const d=new Date(),z={timeZone:"America/Argentina/Buenos_Aires"};
+  $("hora").textContent=d.toLocaleTimeString("es-AR",{...z,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  const f=d.toLocaleDateString("es-AR",{...z,weekday:"long",day:"numeric",month:"long"});
+  $("fecha").textContent=f[0].toUpperCase()+f.slice(1)+", Buenos Aires";
+}
+async function traer(url){const r=await fetch(url,{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;return r.json()}
+const sinDato=(u,n)=>`<p><small>Sin datos en vivo en esta vista.</small><a href="${u}" target="_blank" rel="noopener noreferrer">Ver en ${n}</a></p>`;
+const cielo=c=>c===0?"Despejado":c<=3?"Parcialmente nublado":c<=48?"Niebla":c<=67?"Lluvia o llovizna":c<=77?"Nieve":c<=82?"Chaparrones":"Tormentas";
+async function clima(){
+  try{
+    const j=await traer("https://api.open-meteo.com/v1/forecast?latitude=-34.61&longitude=-58.38&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=6"),a=j.current,d=j.daily,r=Math.round;
+    $("clima").innerHTML=`<strong>${r(a.temperature_2m)} °C</strong> ${cielo(a.weather_code)}<p>Sensación ${r(a.apparent_temperature)} °C. Mín. ${r(d.temperature_2m_min[0])}°, máx. ${r(d.temperature_2m_max[0])}°. Lluvia ${d.precipitation_probability_max[0]}%.</p><h3 style="margin-top:12px">Próximos 5 días</h3><table><tr><th>Día</th><th>Mín.</th><th>Máx.</th><th>Lluvia</th></tr>${d.time.slice(1).map((t,i)=>`<tr><td>${new Date(t+"T12:00:00").toLocaleDateString("es-AR",{weekday:"short",day:"numeric"})}</td><td>${r(d.temperature_2m_min[i+1])}°</td><td>${r(d.temperature_2m_max[i+1])}°</td><td>${d.precipitation_probability_max[i+1]??"-"}%</td></tr>`).join("")}</table><small>Fuente: Open-Meteo</small>`;
+  }catch(e){$("clima").innerHTML=sinDato("https://www.smn.gob.ar/","SMN")}
+}
+async function dolar(){
+  try{
+    const j=await traer("https://dolarapi.com/v1/dolares"),N={oficial:"Oficial",blue:"Blue",bolsa:"MEP",contadoconliqui:"CCL",tarjeta:"Tarjeta"},f=v=>v?"$ "+v.toLocaleString("es-AR"):"-";
+    const v=j.filter(x=>N[x.casa]);
+    const hora=new Date(Math.max(...v.map(x=>Date.parse(x.fechaActualizacion)))).toLocaleString("es-AR",{timeZone:"America/Argentina/Buenos_Aires",dateStyle:"short",timeStyle:"short"});
+    $("dolar").innerHTML=`<table><tr><th></th><th>Compra</th><th>Venta</th></tr>${v.map(x=>`<tr><td>${N[x.casa]}</td><td>${f(x.compra)}</td><td>${f(x.venta)}</td></tr>`).join("")}</table><small>Fuente: DolarApi, actualizado ${hora}</small>`;
+  }catch(e){$("dolar").innerHTML=sinDato("https://dolarhoy.com/","Dólar Hoy")}
+}
+const datos=()=>{clima();dolar()};
+datos();setInterval(datos,600000);
+const aviso=t=>$("aviso").textContent=t;
+$("agregar").onclick=()=>{
+  const n=$("an").value.trim(),u=web($("au").value.trim());
+  if(!n||!u)return aviso("Completá un nombre y una dirección válida.");
+  if(sitios.some(s=>s.u===esc(u)))return aviso("Ese sitio ya está en la lista.");
+  propios.push({n,u});guardar("propios",JSON.stringify(propios));$("an").value=$("au").value="";sumarPropios();pintar();aviso("Sitio agregado en “Mis sitios”.");
+};
+$("exportar").onclick=async()=>{
+  $("datos").value=JSON.stringify({favs,propios});$("datos").select();
+  try{await navigator.clipboard.writeText($("datos").value);aviso("Datos copiados.")}catch(e){aviso("Seleccioná el texto y copialo.")}
+};
+$("importar").onclick=()=>{
+  try{
+    const j=JSON.parse($("datos").value);
+    if(!Array.isArray(j.favs)||!Array.isArray(j.propios))throw 0;
+    j.propios.forEach(p=>{const u=web(String(p.u));if(u&&p.n&&!propios.some(x=>x.u===u))propios.push({n:String(p.n),u})});
+    favs=[...new Set([...favs,...j.favs.map(String)])];
+    guardar("favs",JSON.stringify(favs));guardar("propios",JSON.stringify(propios));sumarPropios();pintar();aviso("Datos importados.");
+  }catch(e){aviso("El texto no es una copia válida. Copialo completo y probá de nuevo.")}
+};
+async function feriado(){
+  const hoy=new Date().toLocaleDateString("en-CA",{timeZone:"America/Argentina/Buenos_Aires"}),a=+hoy.slice(0,4);
+  let l,nota="Fuente: ArgentinaDatos";
+  try{
+    l=await traer("https://api.argentinadatos.com/v1/feriados/"+a);
+    if(!l.some(f=>f.fecha>=hoy))l=await traer("https://api.argentinadatos.com/v1/feriados/"+(a+1));
+  }catch(e){
+    nota="Lista básica: solo fechas fijas, sin feriados trasladables ni puentes";
+    const F=[["01-01","Año Nuevo"],["03-24","Día de la Memoria"],["04-02","Malvinas"],["05-01","Día del Trabajador"],["05-25","Revolución de Mayo"],["06-20","Día de la Bandera"],["07-09","Independencia"],["12-08","Inmaculada Concepción"],["12-25","Navidad"]];
+    l=[a,a+1].flatMap(y=>F.map(([d,n])=>({fecha:y+"-"+d,nombre:n})));
+    l.push({fecha:"2027-02-08",nombre:"Carnaval"},{fecha:"2027-02-09",nombre:"Carnaval"},{fecha:"2027-03-26",nombre:"Viernes Santo"});
+  }
+  const f=l.filter(f=>f.fecha>=hoy).sort((x,y)=>x.fecha.localeCompare(y.fecha))[0];
+  if(!f)return $("feriado").textContent="Sin fechas cargadas.";
+  const n=Math.round((Date.parse(f.fecha)-Date.parse(hoy))/864e5);
+  $("feriado").innerHTML=`<strong>${n===0?"Hoy":n===1?"Mañana":"En "+n+" días"}</strong><p>${esc(f.nombre)}, ${new Date(f.fecha+"T12:00:00").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"})}</p><small>${nota}</small>`;
+}
+feriado();setInterval(feriado,3600000);
+$("gq").oninput=()=>{const t=$("gq").value.trim();$("gir").href=t?"https://www.google.com/search?q="+encodeURIComponent(t):"https://www.google.com/";$("gir").textContent=t?"Buscar":"Abrir Google"};
+$("gq").onkeydown=e=>{if(e.key==="Enter")$("gir").click()};
+const TAM=[100,118,136];let tam=+leer("tam")||0;
+const letra=()=>{raiz.style.fontSize=TAM[tam%3]+"%";$("letra").textContent=tam%3===2?"A−":"A+"};
+$("letra").onclick=()=>{tam=(tam+1)%3;guardar("tam",tam);letra()};letra();
+rotulo();reloj();setInterval(reloj,10000);pintar();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>

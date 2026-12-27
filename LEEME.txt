@@ -1,0 +1,7 @@
+Publicar en GitHub Pages
+1. Creá un repositorio público y subí estos archivos a la raíz.
+2. Settings > Pages > Deploy from a branch > main / (root).
+3. Abrí la dirección que te da GitHub.
+   Android (Chrome): menú > Agregar a pantalla principal / Instalar app.
+   iPhone (Safari): Compartir > Agregar a inicio.
+Los favoritos y sitios agregados quedan en cada navegador, no en el repositorio.
